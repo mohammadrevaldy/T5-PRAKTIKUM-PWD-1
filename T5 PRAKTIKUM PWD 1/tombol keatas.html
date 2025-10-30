@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tombol Scroll ke Atas</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Konten panjang agar bisa di-scroll >2000px */
+    .content {
+      height: 2500px;
+      padding: 20px;
+      background: linear-gradient(180deg, #f8f9fa, #e9ecef);
+    }
+
+    /* Tombol ke atas */
+    #btnUp {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      font-size: 24px;
+      cursor: pointer;
+      display: none;          /* awalnya disembunyikan */
+      opacity: 0.4;           /* agar tidak ganggu konten */
+      transition: opacity 0.3s;
+    }
+
+    #btnUp:hover {
+      opacity: 1;             /* saat hover jadi 100% */
+    }
+  </style>
+</head>
+<body>
+
+  <div class="content">
+    <h1>About Myself
+
+    <p>Hai saya Revaldy saya adalah seorang mahasiswa aktif yang sebetulnya sangat suka
+        dengan otomotif dan teknologi dan pada akhirnya saya memutuskan untuk masuk ke Universitas Suryakancana 
+        mengambil Teknik Informatika dan saya mulai memperlajari tentang dunia IT.</p>
+    <p> Saya juga memiliki hobi yang cukup mainstream yaitu suka sekali dengan balapan 
+        baik mobil maupun motor, dan juga saya sangat suka menyukai dunia combat sport 
+        seperti MMA dan Tinju dan juga saya sangat suka berenang dan solo touring dan saya punya impian 
+        untuk solo touring ke bali baik menggunakan motor maupun mobil semoga cepat tercapai aamiin
+    </p>
+    <p>Intinya semoga kalian semua bisa mencapai impian dan wishlist nya masing masing
+  </div>
+
+  <!-- Tombol ke atas -->
+  <button id="btnUp">↑</button>
+
+  <script>
+    const btnUp = document.getElementById("btnUp");
+
+    // Tampilkan tombol saat scroll > 500px
+    window.onscroll = function() {
+      if (document.body.scrollTop > 500 || document.documentElement.scrollTop > 500) {
+        btnUp.style.display = "block";
+      } else {
+        btnUp.style.display = "none";
+      }
+    };
+
+    // Klik tombol -> kembali ke atas
+    btnUp.onclick = function() {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth" // efek halus
+      });
+    };
+  </script>
+
+</body>
+</html>
